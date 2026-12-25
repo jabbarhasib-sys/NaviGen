@@ -46,6 +46,24 @@ def _percentile(sorted_vals: list[float], pct: float) -> float:
     return round(sorted_vals[idx], 3)
 
 
+def _wer_reference_hypothesis(reference: str, hypothesis: str) -> float:
+    """Word Error Rate between two transcripts, using token edit distance."""
+    ref_tokens = reference.lower().split()
+    hyp_tokens = hypothesis.lower().split()
+    if not ref_tokens:
+        return 0.0 if not hyp_tokens else 1.0
+    previous = list(range(len(hyp_tokens) + 1))
+    for i, ref_token in enumerate(ref_tokens, start=1):
+        current = [i]
+        for j, hyp_token in enumerate(hyp_tokens, start=1):
+            cost = 0 if ref_token == hyp_token else 1
+            current.append(
+                min(previous[j] + 1, current[j - 1] + 1, previous[j - 1] + cost)
+            )
+        previous = current
+    return round(previous[-1] / len(ref_tokens), 4)
+
+
 def _compute_citation_accuracy(rt: NavigatorRuntime, cf_dict: dict[str, Any] | None) -> float:
     if not cf_dict:
         return 1.0

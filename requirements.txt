@@ -9,3 +9,5 @@ structlog>=24.4.0
 python-multipart>=0.0.9
 httpx>=0.27.0
 pytest>=8.3.0
+sentence-transformers>=2.7.0  # optional: dense multilingual embeddings (EMBEDDING_PROVIDER=multilingual)
+pypdf>=4.0.0  # optional: PDF page-text extraction for approved packs

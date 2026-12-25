@@ -158,7 +158,37 @@ class LLMClient:
         in_tok = max(12, len(utterance.split()) * 2)
         out_tok = 18
 
-        if self.settings.llm_provider == "openai_compatible" and self.settings.llm_api_key:
+        if self.settings.llm_provider == "gemini" and self.settings.llm_api_key:
+            try:
+                base = self.settings.llm_base_url.rstrip("/") or "https://generativelanguage.googleapis.com/v1beta"
+                model = self.settings.llm_model or "gemini-2.5-flash"
+                resp = httpx.post(
+                    f"{base}/models/{model}:generateContent",
+                    params={"key": self.settings.llm_api_key},
+                    json={
+                        "contents": [{"parts": [{"text": utterance}]}],
+                        "systemInstruction": {
+                            "parts": [{"text": (
+                                "Extract only boolean/string facts for allowed keys: "
+                                f"{allowed_fact_ids}. Pending question key: {pending_fact_id}. "
+                                "Return JSON object only. Never decide eligibility."
+                            )}]
+                        },
+                        "generationConfig": {"temperature": 0, "responseMimeType": "application/json"},
+                    },
+                    timeout=20.0,
+                )
+                resp.raise_for_status()
+                body = resp.json()
+                raw_content = body["candidates"][0]["content"]["parts"][0]["text"]
+                parsed = json.loads(raw_content)
+                extracted = {k: v for k, v in parsed.items() if k in allowed_fact_ids}
+                usage = body.get("usageMetadata", {})
+                in_tok = int(usage.get("promptTokenCount", in_tok))
+                out_tok = int(usage.get("candidatesTokenCount", out_tok))
+            except Exception:
+                extracted = _mock_extract_facts(utterance, pending_fact_id)
+        elif self.settings.llm_provider == "openai_compatible" and self.settings.llm_api_key:
             try:
                 base = self.settings.llm_base_url.rstrip("/") or "https://api.openai.com/v1"
                 resp = httpx.post(

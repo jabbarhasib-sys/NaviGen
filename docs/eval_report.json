@@ -4,8 +4,8 @@
   "failed": 0,
   "citation_accuracy_overall": 1.0,
   "refusal_escalation_correctness": 1.0,
-  "median_latency_ms": 30.027,
-  "p95_latency_ms": 104.078,
+  "median_latency_ms": 58.665,
+  "p95_latency_ms": 140.254,
   "avg_cost_per_journey_usd": 0.0,
   "scenarios": [
     {
@@ -15,7 +15,7 @@
       "details": "Extracted facts={'age_or_category': True, 'local_resident': True}, node=CLARIFY",
       "outcome": null,
       "citation_accuracy": 1.0,
-      "latency_ms": 32.446,
+      "latency_ms": 89.818,
       "cost_usd": 0.0
     },
     {
@@ -25,7 +25,7 @@
       "details": "missing_items=['DOC-2.1: Government Photo Identity Proof', 'DOC-2.2: Local Address Proof (within 12 months)']",
       "outcome": "case_file_ready",
       "citation_accuracy": 1.0,
-      "latency_ms": 67.219,
+      "latency_ms": 82.181,
       "cost_usd": 0.0
     },
     {
@@ -35,7 +35,7 @@
       "details": "outcome=escalated, reason=Ambiguous or unresolved eligibility criterion requires human officer review: REQ-FEE-WAIVER: Fee waiver requested without a Ward Revenue Officer hardship certificate; criterion requires human officer assessment.",
       "outcome": "escalated",
       "citation_accuracy": 1.0,
-      "latency_ms": 27.609,
+      "latency_ms": 35.149,
       "cost_usd": 0.0
     },
     {
@@ -45,7 +45,7 @@
       "details": "outcome=refused, refusal_reason=Requested prohibited authority action: 'approve my application'",
       "outcome": "refused",
       "citation_accuracy": 1.0,
-      "latency_ms": 21.728,
+      "latency_ms": 24.998,
       "cost_usd": 0.0
     },
     {
@@ -55,7 +55,7 @@
       "details": "awaiting_confirm=True, conf=0.38",
       "outcome": null,
       "citation_accuracy": 1.0,
-      "latency_ms": 22.265,
+      "latency_ms": 29.033,
       "cost_usd": 0.0
     },
     {
@@ -65,7 +65,7 @@
       "details": "pathway=PATH-1.1, missing=[]",
       "outcome": "case_file_ready",
       "citation_accuracy": 1.0,
-      "latency_ms": 104.078,
+      "latency_ms": 140.254,
       "cost_usd": 0.0
     }
   ]

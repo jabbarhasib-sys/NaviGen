@@ -1,0 +1,18 @@
+{
+  "samples": [
+    {
+      "id": "hi-senior-bus-pass",
+      "audio_path": "eval/fixtures/audio/placeholder_hindi.wav",
+      "language_hint": "hi-IN",
+      "reference_transcript": "Mujhe senior citizen bus pass chahiye, I am 65 years old",
+      "notes": "Placeholder; replace with a real WAV of this utterance."
+    },
+    {
+      "id": "en-senior-bus-pass",
+      "audio_path": "eval/fixtures/audio/placeholder_english.wav",
+      "language_hint": "en-IN",
+      "reference_transcript": "I am a senior citizen, I need a bus pass",
+      "notes": "Placeholder; replace with a real WAV of this utterance."
+    }
+  ]
+}

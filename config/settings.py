@@ -47,6 +47,13 @@ class Settings(BaseModel):
     llm_prompt_version: str = Field(
         default_factory=lambda: os.getenv("LLM_PROMPT_VERSION", "v1.0.0")
     )
+    allowed_origins: str = Field(
+        default_factory=lambda: os.getenv("ALLOWED_ORIGINS", "*")
+    )
+    api_key: str = Field(default_factory=lambda: os.getenv("API_KEY", ""))
+    max_upload_bytes: int = Field(
+        default_factory=lambda: int(os.getenv("MAX_UPLOAD_BYTES", str(10 * 1024 * 1024)))
+    )
     max_clarify_turns: int = Field(
         default_factory=lambda: int(os.getenv("MAX_CLARIFY_TURNS", "8"))
     )

@@ -35,6 +35,8 @@ class SessionState(BaseModel):
     # Latest turn input
     latest_input_text: str = ""
     latest_input_modality: Literal["text", "audio"] = "text"
+    # Idempotency: last processed turn id (prevents double-advance on retries)
+    last_turn_id: str | None = None
     latest_language: str = "en-IN"
     latest_audio_ref: str | None = None
     latest_stt_confidence: float | None = None

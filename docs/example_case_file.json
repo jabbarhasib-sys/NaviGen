@@ -184,7 +184,7 @@
   "referral": null,
   "audit_trail": [
     {
-      "timestamp": "2026-12-25T07:10:26.886812Z",
+      "timestamp": "2026-12-25T13:46:37.095578Z",
       "session_id": "eval-s6-e2e",
       "event_type": "state_transition",
       "node": "PATHWAY",
@@ -204,7 +204,7 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:10:26.886812Z",
+      "timestamp": "2026-12-25T13:46:37.100454Z",
       "session_id": "eval-s6-e2e",
       "event_type": "state_transition",
       "node": "REQUIREMENTS",
@@ -224,7 +224,7 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:10:26.886812Z",
+      "timestamp": "2026-12-25T13:46:37.101961Z",
       "session_id": "eval-s6-e2e",
       "event_type": "state_transition",
       "node": "MISSING_CHECK",
@@ -244,7 +244,7 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:10:26.886812Z",
+      "timestamp": "2026-12-25T13:46:37.101961Z",
       "session_id": "eval-s6-e2e",
       "event_type": "state_transition",
       "node": "CLARIFY",
@@ -264,7 +264,7 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:10:26.906330Z",
+      "timestamp": "2026-12-25T13:46:37.121949Z",
       "session_id": "eval-s6-e2e",
       "event_type": "state_transition",
       "node": "PATHWAY",
@@ -284,7 +284,7 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:10:26.908328Z",
+      "timestamp": "2026-12-25T13:46:37.125791Z",
       "session_id": "eval-s6-e2e",
       "event_type": "state_transition",
       "node": "REQUIREMENTS",
@@ -304,7 +304,7 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:10:26.910327Z",
+      "timestamp": "2026-12-25T13:46:37.129587Z",
       "session_id": "eval-s6-e2e",
       "event_type": "state_transition",
       "node": "MISSING_CHECK",
@@ -324,7 +324,7 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:10:26.911048Z",
+      "timestamp": "2026-12-25T13:46:37.129587Z",
       "session_id": "eval-s6-e2e",
       "event_type": "state_transition",
       "node": "CLARIFY",
@@ -344,7 +344,7 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:10:26.911048Z",
+      "timestamp": "2026-12-25T13:46:37.147351Z",
       "session_id": "eval-s6-e2e",
       "event_type": "state_transition",
       "node": "PATHWAY",
@@ -364,7 +364,7 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:10:26.925959Z",
+      "timestamp": "2026-12-25T13:46:37.151304Z",
       "session_id": "eval-s6-e2e",
       "event_type": "state_transition",
       "node": "REQUIREMENTS",
@@ -384,7 +384,7 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:10:26.925959Z",
+      "timestamp": "2026-12-25T13:46:37.155437Z",
       "session_id": "eval-s6-e2e",
       "event_type": "state_transition",
       "node": "MISSING_CHECK",
@@ -404,7 +404,7 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:10:26.925959Z",
+      "timestamp": "2026-12-25T13:46:37.155437Z",
       "session_id": "eval-s6-e2e",
       "event_type": "state_transition",
       "node": "CLARIFY",
@@ -424,7 +424,7 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:10:26.941780Z",
+      "timestamp": "2026-12-25T13:46:37.171790Z",
       "session_id": "eval-s6-e2e",
       "event_type": "state_transition",
       "node": "PATHWAY",
@@ -444,7 +444,7 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:10:26.941780Z",
+      "timestamp": "2026-12-25T13:46:37.178042Z",
       "session_id": "eval-s6-e2e",
       "event_type": "state_transition",
       "node": "REQUIREMENTS",
@@ -464,7 +464,7 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:10:26.946928Z",
+      "timestamp": "2026-12-25T13:46:37.181859Z",
       "session_id": "eval-s6-e2e",
       "event_type": "state_transition",
       "node": "MISSING_CHECK",
@@ -484,7 +484,7 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:10:26.947948Z",
+      "timestamp": "2026-12-25T13:46:37.182478Z",
       "session_id": "eval-s6-e2e",
       "event_type": "state_transition",
       "node": "CLARIFY",
@@ -504,7 +504,7 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:10:26.959568Z",
+      "timestamp": "2026-12-25T13:46:37.198120Z",
       "session_id": "eval-s6-e2e",
       "event_type": "state_transition",
       "node": "PATHWAY",
@@ -524,7 +524,7 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:10:26.959568Z",
+      "timestamp": "2026-12-25T13:46:37.201092Z",
       "session_id": "eval-s6-e2e",
       "event_type": "state_transition",
       "node": "REQUIREMENTS",
@@ -544,7 +544,7 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:10:26.959568Z",
+      "timestamp": "2026-12-25T13:46:37.206033Z",
       "session_id": "eval-s6-e2e",
       "event_type": "state_transition",
       "node": "MISSING_CHECK",
@@ -564,7 +564,7 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:10:26.959568Z",
+      "timestamp": "2026-12-25T13:46:37.207238Z",
       "session_id": "eval-s6-e2e",
       "event_type": "state_transition",
       "node": "CASE_FILE",

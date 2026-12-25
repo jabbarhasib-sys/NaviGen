@@ -117,12 +117,27 @@ def get_runtime() -> NavigatorRuntime:
 
 def create_app(runtime: NavigatorRuntime | None = None) -> FastAPI:
     app = FastAPI(title="NaviGen Voice-First Citizen Service Navigator", version="0.1.0")
+    _settings = (runtime.settings if runtime is not None else get_settings())
+    origins = [o.strip() for o in _settings.allowed_origins.split(",") if o.strip()]
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=["*"],
+        allow_origins=origins or ["*"],
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+    # Optional API-key gate (enabled when API_KEY is set).
+    api_key = _settings.api_key
+
+    @app.middleware("http")
+    async def api_key_guard(request, call_next):
+        if api_key and request.url.path.startswith("/"):
+            provided = request.headers.get("x-api-key", "")
+            if request.url.path not in {"/health"} and provided != api_key:
+                from fastapi.responses import JSONResponse
+
+                return JSONResponse(status_code=401, content={"detail": "Invalid or missing API key"})
+        return await call_next(request)
 
     def _rt() -> NavigatorRuntime:
         return runtime or get_runtime()
@@ -189,6 +204,8 @@ def create_app(runtime: NavigatorRuntime | None = None) -> FastAPI:
         if rt.session_store.load(session_id) is None:
             raise HTTPException(status_code=404, detail="Session not found")
         audio_bytes = await file.read()
+        if len(audio_bytes) > _rt().settings.max_upload_bytes:
+            raise HTTPException(status_code=413, detail="Audio file too large")
         audit = SessionAuditLogger(session_id)
         stt_res = rt.stt_client.transcribe(
             audio_bytes,

@@ -14,7 +14,7 @@ from rules.evaluator import (
     has_ambiguous_trigger,
     is_out_of_authority,
 )
-from rules.models import Citation, JourneyConfig
+from rules.models import JourneyConfig
 
 
 class GraphStateDict(TypedDict):

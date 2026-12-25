@@ -3,7 +3,6 @@ from __future__ import annotations
 import time
 import uuid
 from pathlib import Path
-from typing import Literal
 
 import httpx
 from pydantic import BaseModel, Field
@@ -67,7 +66,39 @@ class STTClient:
         confidence = mock_confidence if mock_confidence is not None else 0.90
         detected_lang = language_hint
 
-        if provider == "sarvam" and self.settings.stt_api_key and not mock_transcript:
+        if provider == "google_cloud" and self.settings.stt_api_key and not mock_transcript:
+            try:
+                import base64
+
+                resp = httpx.post(
+                    "https://speech.googleapis.com/v1/speech:recognize",
+                    params={"key": self.settings.stt_api_key},
+                    json={
+                        "config": {
+                            "encoding": "WEBM_OPUS",
+                            "sampleRateHertz": 48000,
+                            "languageCode": language_hint.split("-")[0],
+                            "alternativeLanguageCodes": [
+                                code
+                                for code in self.settings.stt_supported_languages
+                                if code != language_hint
+                            ],
+                            "enableAutomaticPunctuation": True,
+                        },
+                        "audio": {"content": base64.b64encode(audio_bytes).decode("ascii")},
+                    },
+                    timeout=20.0,
+                )
+                resp.raise_for_status()
+                body = resp.json()
+                alt = body.get("results", [{}])[0].get("alternatives", [{}])[0]
+                transcript = str(alt.get("transcript", "")).strip()
+                confidence = float(alt.get("confidence", 0.85))
+                detected_lang = language_hint
+            except Exception:
+                confidence = 0.45
+                transcript = mock_transcript or ""
+        elif provider == "sarvam" and self.settings.stt_api_key and not mock_transcript:
             try:
                 resp = httpx.post(
                     "https://api.sarvam.ai/speech-to-text",

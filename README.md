@@ -17,6 +17,22 @@ No organizer-approved information pack or selected journey was provided in the w
 - **Audit Trail:** `audit/logger.py` emits structured JSON logs with `session_id`, STT metadata, and per-LLM-call model, prompt version, token counts, latency, and estimated cost
 - **Frontend:** React + Vite UI (`frontend/`) displaying conversation, live LangGraph state, approved-pack citations, and the structured case file
 
+## Retrieval Embeddings
+
+Default `EMBEDDING_PROVIDER=hashing` (deterministic, offline, lexical/n-gram). Set `EMBEDDING_PROVIDER=multilingual` and optionally `EMBEDDING_MODEL` (default `intfloat/multilingual-e5-small`) to enable dense multilingual embeddings via `sentence-transformers`; the client falls back to hashing if the library/model is unavailable.
+
+## Speech Evaluation (WER + Latency)
+
+```bash
+python -m eval.stt_eval   # requires audio fixtures under eval/fixtures/
+```
+
+Place labelled `.wav` files and a manifest at `eval/fixtures/stt_samples.json` (fields: `id`, `audio_path`, `language_hint`, `reference_transcript`). See `eval/stt_eval.py` and `eval/fixtures/stt_samples.json` for the schema and placeholder entries.
+
+## PDF Packs
+
+If the organizer pack is a PDF, install `pypdf` and set `APPROVED_PACK_PATH` to the PDF; `retrieval/chunker.py` extracts text and maps pages to `[Page N]` markers before chunking.
+
 See `docs/architecture.md` for the Mermaid diagram.
 
 ## Setup

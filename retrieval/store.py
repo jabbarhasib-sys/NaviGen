@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import math
+import os
 import re
 from pathlib import Path
 from typing import Any
@@ -25,6 +26,13 @@ class HashingEmbeddingFunction(EmbeddingFunction[Documents]):
     def name() -> str:
         return "hashing_v1"
 
+    def get_config(self) -> dict:
+        return {"dim": self.dim}
+
+    @staticmethod
+    def build_from_config(config: dict) -> "HashingEmbeddingFunction":
+        return HashingEmbeddingFunction(dim=int(config.get("dim", 256)))
+
     def _embed_one(self, text: str) -> list[float]:
         vec = [0.0] * self.dim
         tokens = TOKEN_RE.findall(text.lower())
@@ -41,6 +49,48 @@ class HashingEmbeddingFunction(EmbeddingFunction[Documents]):
 
     def __call__(self, input: Documents) -> Embeddings:
         return [self._embed_one(doc) for doc in input]
+
+
+class SentenceTransformerEmbeddingFunction(EmbeddingFunction[Documents]):
+    """Optional multilingual dense embeddings via sentence-transformers.
+
+    Requires ``pip install sentence-transformers`` and a downloaded model
+    (e.g. ``intfloat/multilingual-e5-small``). Config is passed at build time.
+    """
+
+    MODEL_DEFAULT = "intfloat/multilingual-e5-small"
+    NAME = "multilingual_st_v1"
+
+    def __init__(self, model_name: str | None = None, normalize: bool = True) -> None:
+        self.model_name = model_name or self.MODEL_DEFAULT
+        self.normalize = normalize
+        self._model = None
+        # Eagerly load the model so misconfiguration fails fast at app startup.
+        from sentence_transformers import SentenceTransformer
+
+        self._model = SentenceTransformer(self.model_name)
+
+    @staticmethod
+    def name() -> str:
+        return SentenceTransformerEmbeddingFunction.NAME
+
+    def get_config(self) -> dict:
+        return {"model_name": self.model_name, "normalize": self.normalize}
+
+    @staticmethod
+    def build_from_config(config: dict) -> "SentenceTransformerEmbeddingFunction":
+        return SentenceTransformerEmbeddingFunction(
+            model_name=config.get("model_name"),
+            normalize=bool(config.get("normalize", True)),
+        )
+
+    def __call__(self, input: Documents) -> Embeddings:
+        embeddings = self.model.encode(
+            list(input),
+            normalize_embeddings=self.normalize,
+            convert_to_list=True,
+        )
+        return embeddings
 
 
 class RetrievedChunk(PackChunk):
@@ -61,7 +111,17 @@ class PackVectorStore:
             path = Path(persist_dir)
             path.mkdir(parents=True, exist_ok=True)
             self._client = chromadb.PersistentClient(path=str(path))
-        self._embed_fn = HashingEmbeddingFunction()
+        provider = os.getenv("EMBEDDING_PROVIDER", "hashing").strip().lower()
+        if provider == "multilingual":
+            model_name = os.getenv("EMBEDDING_MODEL") or None
+            try:
+                self._embed_fn: EmbeddingFunction[Documents] = (
+                    SentenceTransformerEmbeddingFunction(model_name=model_name)
+                )
+            except ImportError:
+                self._embed_fn = HashingEmbeddingFunction()
+        else:
+            self._embed_fn = HashingEmbeddingFunction()
         self._collection = self._client.get_or_create_collection(
             name=collection_name,
             embedding_function=self._embed_fn,
