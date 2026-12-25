@@ -48,7 +48,7 @@ class Settings(BaseModel):
         default_factory=lambda: os.getenv("LLM_PROMPT_VERSION", "v1.0.0")
     )
     max_clarify_turns: int = Field(
-        default_factory=lambda: int(os.getenv("MAX_CLARIFY_TURNS", "4"))
+        default_factory=lambda: int(os.getenv("MAX_CLARIFY_TURNS", "8"))
     )
     min_retrieval_score: float = Field(
         default_factory=lambda: float(os.getenv("MIN_RETRIEVAL_SCORE", "0.25"))

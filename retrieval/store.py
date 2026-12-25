@@ -21,6 +21,10 @@ class HashingEmbeddingFunction(EmbeddingFunction[Documents]):
     def __init__(self, dim: int = 256) -> None:
         self.dim = dim
 
+    @staticmethod
+    def name() -> str:
+        return "hashing_v1"
+
     def _embed_one(self, text: str) -> list[float]:
         vec = [0.0] * self.dim
         tokens = TOKEN_RE.findall(text.lower())
