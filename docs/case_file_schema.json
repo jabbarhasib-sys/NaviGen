@@ -1,0 +1,484 @@
+{
+  "$defs": {
+    "AuditEntry": {
+      "properties": {
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "event_type": {
+          "enum": [
+            "stt",
+            "state_transition",
+            "retrieval",
+            "rule_eval",
+            "llm_call",
+            "refusal",
+            "escalation",
+            "case_file"
+          ],
+          "title": "Event Type",
+          "type": "string"
+        },
+        "node": {
+          "title": "Node",
+          "type": "string"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "prompt_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Version"
+        },
+        "input_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Tokens"
+        },
+        "output_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Tokens"
+        },
+        "latency_ms": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Latency Ms"
+        },
+        "estimated_cost_usd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Estimated Cost Usd"
+        },
+        "audio_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Audio Ref"
+        },
+        "transcript_raw": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Transcript Raw"
+        },
+        "transcript_confidence": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Transcript Confidence"
+        },
+        "metadata": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Metadata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "session_id",
+        "event_type",
+        "node"
+      ],
+      "title": "AuditEntry",
+      "type": "object"
+    },
+    "Citation": {
+      "properties": {
+        "doc_id": {
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "section_id": {
+          "title": "Section Id",
+          "type": "string"
+        },
+        "page": {
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "quote": {
+          "title": "Quote",
+          "type": "string"
+        },
+        "pack_version": {
+          "title": "Pack Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "doc_id",
+        "section_id",
+        "page",
+        "quote",
+        "pack_version"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "DocumentChecklistItem": {
+      "properties": {
+        "document_id": {
+          "title": "Document Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "provided",
+            "missing",
+            "conditional",
+            "unresolved"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "source_citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "minItems": 1,
+          "title": "Source Citations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "document_id",
+        "name",
+        "status",
+        "source_citations"
+      ],
+      "title": "DocumentChecklistItem",
+      "type": "object"
+    },
+    "ReferralSummary": {
+      "properties": {
+        "reason_code": {
+          "enum": [
+            "ambiguous_criterion",
+            "out_of_authority",
+            "low_confidence_unresolved",
+            "user_requested",
+            "unsafe"
+          ],
+          "title": "Reason Code",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "unresolved_items": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unresolved Items",
+          "type": "array"
+        },
+        "collected_facts": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Collected Facts",
+          "type": "object"
+        },
+        "recommended_channel": {
+          "title": "Recommended Channel",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason_code",
+        "summary",
+        "unresolved_items",
+        "collected_facts",
+        "recommended_channel"
+      ],
+      "title": "ReferralSummary",
+      "type": "object"
+    },
+    "RequirementResult": {
+      "properties": {
+        "requirement_id": {
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "mandatory": {
+          "title": "Mandatory",
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "provided",
+            "missing",
+            "conditional",
+            "unresolved"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "source_citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "minItems": 1,
+          "title": "Source Citations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "requirement_id",
+        "label",
+        "mandatory",
+        "status",
+        "reason",
+        "source_citations"
+      ],
+      "title": "RequirementResult",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "session_id": {
+      "title": "Session Id",
+      "type": "string"
+    },
+    "journey_id": {
+      "title": "Journey Id",
+      "type": "string"
+    },
+    "pack_version": {
+      "title": "Pack Version",
+      "type": "string"
+    },
+    "is_synthetic_fixture": {
+      "default": false,
+      "title": "Is Synthetic Fixture",
+      "type": "boolean"
+    },
+    "outcome": {
+      "enum": [
+        "case_file_ready",
+        "refused",
+        "escalated"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "pathway_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pathway Id"
+    },
+    "pathway_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pathway Name"
+    },
+    "disclaimer": {
+      "default": "Navigation summary only. This system does not make an official eligibility or service decision.",
+      "title": "Disclaimer",
+      "type": "string"
+    },
+    "requirement_statuses": {
+      "items": {
+        "$ref": "#/$defs/RequirementResult"
+      },
+      "title": "Requirement Statuses",
+      "type": "array"
+    },
+    "document_checklist": {
+      "items": {
+        "$ref": "#/$defs/DocumentChecklistItem"
+      },
+      "title": "Document Checklist",
+      "type": "array"
+    },
+    "missing_items": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Items",
+      "type": "array"
+    },
+    "next_action": {
+      "title": "Next Action",
+      "type": "string"
+    },
+    "cited_sources": {
+      "items": {
+        "$ref": "#/$defs/Citation"
+      },
+      "title": "Cited Sources",
+      "type": "array"
+    },
+    "confidence": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "referral": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReferralSummary"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "audit_trail": {
+      "items": {
+        "$ref": "#/$defs/AuditEntry"
+      },
+      "title": "Audit Trail",
+      "type": "array"
+    }
+  },
+  "required": [
+    "session_id",
+    "journey_id",
+    "pack_version",
+    "outcome",
+    "requirement_statuses",
+    "document_checklist",
+    "missing_items",
+    "next_action",
+    "cited_sources",
+    "confidence",
+    "audit_trail"
+  ],
+  "title": "CaseFile",
+  "type": "object"
+}
