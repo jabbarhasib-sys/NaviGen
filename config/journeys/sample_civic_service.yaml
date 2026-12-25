@@ -1,0 +1,123 @@
+journey_id: sample_civic_service
+title: Citizen Transit Concession Card (Synthetic Test Fixture)
+pack_id: SYNTHETIC-TRANSIT-PACK-v1
+pack_version: 1.0.0-synthetic
+is_synthetic_fixture: true
+pathway_id: PATH-1.1
+pathway_name: Senior and Commuter Transit Concession Card
+referral_channel: Municipal Transit Helpdesk (Counter 4) or Ward Revenue Officer
+
+out_of_authority_keywords:
+  - approve my application
+  - guarantee approval
+  - official decision
+  - waive the law
+  - passport
+  - income tax
+  - bank loan
+  - police complaint
+  - driving licence renewal
+  - visa
+
+ambiguous_triggers:
+  - hardship
+  - ward officer discretion
+  - borderline income
+  - special exemption
+  - fee waiver without certificate
+
+required_facts:
+  - id: age_or_category
+    question: "Are you 60 years or older, or applying under a student/disability concession?"
+    prompt_hint: "Ask age or concession category"
+    mandatory: true
+    section_id: ELIG-1.1
+    page: 1
+  - id: local_resident
+    question: "Do you currently reside within the Municipal Transit Authority service area?"
+    prompt_hint: "Ask local residency"
+    mandatory: true
+    section_id: ELIG-1.2
+    page: 1
+  - id: has_photo_id
+    question: "Do you have a valid government photo ID (such as Aadhaar, Voter ID, Passport, or Driving Licence)?"
+    prompt_hint: "Ask about photo ID"
+    mandatory: true
+    section_id: DOC-2.1
+    page: 2
+  - id: has_address_proof
+    question: "Do you have a local address proof dated within the last 12 months?"
+    prompt_hint: "Ask about address proof"
+    mandatory: true
+    section_id: DOC-2.2
+    page: 2
+  - id: has_age_or_concession_proof
+    question: "Do you have proof of age (or a student/disability concession certificate)?"
+    prompt_hint: "Ask about age or concession proof"
+    mandatory: true
+    section_id: DOC-2.3
+    page: 3
+  - id: requests_fee_waiver
+    question: "Are you also requesting a 100% fee waiver?"
+    prompt_hint: "Ask if fee waiver is requested"
+    mandatory: false
+    section_id: ELIG-1.3
+    page: 2
+  - id: has_hardship_certificate
+    question: "If requesting a fee waiver, do you have a Ward Revenue Officer hardship certificate from the last 6 months?"
+    prompt_hint: "Ask about hardship certificate"
+    mandatory: false
+    depends_on:
+      fact: requests_fee_waiver
+      equals: true
+    section_id: DOC-2.4
+    page: 3
+
+requirements:
+  - requirement_id: REQ-AGE-CAT
+    label: Age 60+ or valid student/disability concession category
+    mandatory: true
+    fact_key: age_or_category
+    section_id: ELIG-1.1
+    page: 1
+  - requirement_id: REQ-RESIDENCY
+    label: Current residence within Municipal Transit Authority boundary
+    mandatory: true
+    fact_key: local_resident
+    section_id: ELIG-1.2
+    page: 1
+  - requirement_id: REQ-FEE-WAIVER
+    label: Fee waiver hardship eligibility (requires Ward Revenue Officer verification)
+    mandatory: false
+    fact_key: requests_fee_waiver
+    conditional_fact_key: has_hardship_certificate
+    ambiguous_if_requested_without_cert: true
+    section_id: ELIG-1.3
+    page: 2
+
+documents:
+  - document_id: DOC-2.1
+    name: Government Photo Identity Proof
+    mandatory: true
+    fact_key: has_photo_id
+    section_id: DOC-2.1
+    page: 2
+  - document_id: DOC-2.2
+    name: Local Address Proof (within 12 months)
+    mandatory: true
+    fact_key: has_address_proof
+    section_id: DOC-2.2
+    page: 2
+  - document_id: DOC-2.3
+    name: Age Proof or Concession Certificate
+    mandatory: true
+    fact_key: has_age_or_concession_proof
+    section_id: DOC-2.3
+    page: 3
+  - document_id: DOC-2.4
+    name: Ward Revenue Officer Hardship Certificate
+    mandatory: false
+    fact_key: has_hardship_certificate
+    conditional_on_fact: requests_fee_waiver
+    section_id: DOC-2.4
+    page: 3

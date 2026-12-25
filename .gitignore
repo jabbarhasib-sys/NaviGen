@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.env
+*.db
+*.sqlite3
+data/chroma/
+data/audio_uploads/
+logs/
+frontend/node_modules/
+frontend/dist/
+.DS_Store
